@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eyeres - Predicción de Ojos</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ===== VISTA 1: INICIO ===== -->
+<div id="homeView" class="view active">
+    <div class="container">
+        <h1>Eyeres</h1>
+        <p class="subtitle">Sistema de Predicción de Imágenes de Ojos</p>
+
+        <div class="info-box">
+            <h2>¿Qué es Eyeres?</h2>
+            <p>Sistema de IA que utiliza múltiples modelos de deep learning para <strong>predecir enfermedades del ojo</strong> a partir de imágenes. Detecta condiciones como cataratas, conjuntivitis, problemas de párpado, uveítis y más con alta precisión.</p>
+        </div>
+
+        <h2>Modelos Utilizados</h2>
+        <div class="models-grid">
+            <div class="model-card">
+                <h3>DeiT</h3>
+                <p><strong>MCC:</strong> 91.79%</p>
+                <p><strong>AUC:</strong> 99.05%</p>
+            </div>
+            <div class="model-card">
+                <h3>DenseNet</h3>
+                <p><strong>MCC:</strong> 90.06%</p>
+                <p><strong>AUC:</strong> 98.81%</p>
+            </div>
+            <div class="model-card">
+                <h3>Inception</h3>
+                <p><strong>MCC:</strong> 90.02%</p>
+                <p><strong>AUC:</strong> 99.15%</p>
+            </div>
+            <div class="model-card hybrid">
+                <h3>🎯 Híbrido</h3>
+                <p>Stacking con XG Boost</p>
+                <p><strong>MCC:</strong> 93.68%</p>
+                <p><strong>AUC:</strong> 99.42%</p>
+            </div>
+            <div class="model-card">
+                <h3>ResNet</h3>
+                <p><strong>MCC:</strong> 91.82%</p>
+                <p><strong>AUC:</strong> 99.29%</p>
+            </div>
+            <div class="model-card">
+                <h3>ViT</h3>
+                <p><strong>MCC:</strong> 90.97%</p>
+                <p><strong>AUC:</strong> 98.72%</p>
+            </div>
+        </div>
+
+        <div class="hybrid-info">
+            <h3>Modelo Híbrido</h3>
+            <p>Combina las predicciones de todos los modelos usando Stacking con XG Boost para máxima precisión.</p>
+        </div>
+
+        <button class="btn-primary" onclick="goToPrediction()">Ir a Predicción</button>
+    </div>
+</div>
+
+<!-- ===== VISTA 2: PREDICCIÓN ===== -->
+<div id="predictionView" class="view">
+    <div class="container">
+        <h1>Predicción</h1>
+        <p class="subtitle">Sube una imagen para predecir</p>
+
+        <!-- Upload -->
+        <div class="upload-area" id="uploadArea">
+            <input type="file" id="imageInput" accept="image/*" onchange="handleImageSelect(event)">
+            <p>Arrastra una imagen aquí o haz clic para seleccionar</p>
+        </div>
+
+        <!-- Preview -->
+        <div id="previewContainer" style="display: none;">
+            <img id="previewImage" src="" alt="Preview">
+            <button class="btn-remove" onclick="removeImage()">Eliminar</button>
+        </div>
+
+        <!-- Botón Predecir -->
+        <button class="btn-primary" id="predictBtn" onclick="predictImage()" disabled>Predecir</button>
+
+        <!-- Loading -->
+        <div id="loading" class="loading" style="display: none;">
+            <p>Procesando...</p>
+        </div>
+
+        <!-- Error -->
+        <div id="error" class="error" style="display: none;"></div>
+
+        <!-- Resultados -->
+        <div id="resultsContainer" style="display: none;">
+            <!-- Resultado Híbrido -->
+            <div class="result-hybrid">
+                <h2>🎯 Predicción Final - Modelo Híbrido</h2>
+                <p><strong>Predicción:</strong> <span id="hybridPred">-</span></p>
+                <p><strong>Confianza:</strong> <span id="hybridConf">-</span></p>
+                <p><strong>MCC:</strong> 93.68%</p>
+            </div>
+
+            <!-- Modelos Individuales -->
+            <h2>Resultados de Modelos Individuales</h2>
+            <div id="modelsResults" class="models-results"></div>
+
+            <!-- Reporte -->
+            <div class="report-section">
+                <button class="btn-secondary" onclick="downloadReport()">Descargar Reporte</button>
+                <button class="btn-secondary" onclick="viewReport()">Ver Reporte</button>
+            </div>
+        </div>
+
+        <!-- Botón Volver -->
+        <button class="btn-secondary" onclick="goToHome()">Volver al Inicio</button>
+    </div>
+</div>
+
+<!-- Modal para Reporte -->
+<div id="reportModal" class="modal" style="display: none;">
+    <div class="modal-content">
+        <button class="modal-close" onclick="closeModal()">✕</button>
+        <div id="reportContent"></div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
